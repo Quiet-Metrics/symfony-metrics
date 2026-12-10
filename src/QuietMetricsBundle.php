@@ -9,11 +9,13 @@ use QuietMetrics\Symfony\EventListener\OptOutListener;
 use QuietMetrics\Symfony\EventListener\SiteVerificationListener;
 use QuietMetrics\Symfony\EventListener\TrackRequestListener;
 use QuietMetrics\Symfony\EventListener\VisitListener;
+use QuietMetrics\Symfony\Twig\ProofExtension;
 use QuietMetrics\Tracker;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
+use Twig\Extension\AbstractExtension;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
@@ -102,6 +104,19 @@ final class QuietMetricsBundle extends AbstractBundle
                 'method' => 'onKernelRequest',
                 'priority' => 200,
             ]);
+
+        // Preuve de rendu, à la demande du gabarit. `nullOnInvalid` : sans
+        // FrameworkBundle, pas de pile de requêtes, et le service se passe la
+        // requête à la main.
+        $services->set(Proof::class)
+            ->args([service(Client::class), service('request_stack')->nullOnInvalid()])
+            ->public();
+
+        if (class_exists(AbstractExtension::class)) {
+            $services->set(ProofExtension::class)
+                ->args([service(Proof::class)])
+                ->tag('twig.extension');
+        }
 
         if ($config['auto_pageview']) {
             $services->set(TrackRequestListener::class)

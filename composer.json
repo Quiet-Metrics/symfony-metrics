@@ -24,7 +24,7 @@
     ],
     "require": {
         "php": ">=8.3",
-        "quiet-metrics/php-metrics": "^0.7",
+        "quiet-metrics/php-metrics": "^0.8",
         "symfony/config": "^6.4 || ^7.4",
         "symfony/dependency-injection": "^6.4 || ^7.4",
         "symfony/http-kernel": "^6.4 || ^7.4"
@@ -44,7 +44,7 @@
             "options": {
                 "symlink": true,
                 "versions": {
-                    "quiet-metrics/php-metrics": "0.7.x-dev"
+                    "quiet-metrics/php-metrics": "0.8.x-dev"
                 }
             }
         }

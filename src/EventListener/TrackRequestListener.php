@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace QuietMetrics\Symfony\EventListener;
 
 use QuietMetrics\Client;
+use QuietMetrics\Symfony\Proof;
 use QuietMetrics\Tracker;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -53,7 +54,9 @@ final class TrackRequestListener
             'visit' => self::hasVisit($request),
         ];
 
-        $this->client->pageview($context);
+        // Le jeton écrit dans cette page par Proof, s'il y en a un.
+        $proof = $request->attributes->get(Proof::REQUEST_ATTRIBUTE);
+        $this->client->pageview(\is_string($proof) ? $context + ['proof' => $proof] : $context);
 
         if ($response->getStatusCode() === 404 && $this->track404) {
             // Même état de visite que la page : les deux hits peuvent être traités dans le désordre.

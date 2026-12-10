@@ -27,7 +27,7 @@ return [
 Each 0.x minor version of the bundle requires the matching minor version of the core SDK `quiet-metrics/php-metrics`: upgrade both together, and only those two.
 
 ```bash
-composer require quiet-metrics/symfony-metrics:^0.7 --no-update
+composer require quiet-metrics/symfony-metrics:^0.8 --no-update
 composer update quiet-metrics/symfony-metrics quiet-metrics/php-metrics
 ```
 
@@ -114,6 +114,18 @@ https://mysite.com/?qm_ignore=0     be counted again
 The marker is a **first-party cookie of your own site**, named `qm_ignore` with the value `1` (`path=/`, `samesite=lax`, `secure` over https, five years). A dedicated `OptOutListener` takes care of it on the current request. It is registered **whatever `auto_pageview` is set to**: a refusal does not depend on a measurement option. Nothing to wire.
 
 It holds no identifier (its value is the same for everyone), it is never transmitted to Quiet Metrics, and it exists only to stop measurement: it is an opt-out marker, not a tracker. The JS tracker additionally writes the same value to `localStorage`, but a server-side SDK only ever reads the cookie: one visit therefore covers both tracking modes.
+
+## Render proof (optional)
+
+Server-side measurement counts every page the server sends, robots included. To see how many of those pages a real browser loaded, put the function in the `<head>` of your base template:
+
+```twig
+{{ quiet_metrics_proof() }}
+```
+
+Without Twig, echo `$container->get(\QuietMetrics\Symfony\Proof::class)->tag()`. It writes a `<script>` tag with a one-time token; the server page view carries the same token, and the browser sends it back when it loads the page. The dashboard then shows the page views **confirmed by the browser**. Needs the secret key; without it, or for a visitor who opted out, it writes nothing. No cookie, nothing stored in the browser.
+
+It is a floor, not a count of people: a visitor whose browser blocks the message (ad blocker, JavaScript off) is not confirmed, and a robot that runs JavaScript is. The usual figures do not change. If the site sets a Content-Security-Policy, allow the service in `script-src` and `connect-src`.
 
 ## Visit continuity
 

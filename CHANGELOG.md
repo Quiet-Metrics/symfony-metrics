@@ -3,6 +3,15 @@
 All notable changes to `quiet-metrics/symfony-metrics` are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [SemVer](https://semver.org).
 
+## [0.8.0] - 2026-12-10
+
+### Added
+- **Render proof (optional).** Put `{{ quiet_metrics_proof() }}` in the `<head>` of your base template: the page carries a one-time token, the server page view carries the same token, and the visitor's browser sends it back when it loads the page. Your dashboard then shows how many page views were confirmed by a browser, next to the usual figures, which do not change.
+- The Twig function is registered only when Twig is installed; without Twig, call the public `QuietMetrics\Symfony\Proof` service (`tag()`). Needs the secret key; without it, or for a visitor who opted out, nothing is written. One token per request. No cookie, nothing stored in the browser.
+
+### Changed
+- Requires `quiet-metrics/php-metrics` `^0.8`.
+
 ## [0.7.0] - 2026-10-26
 
 ### Changed
