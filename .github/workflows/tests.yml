@@ -15,16 +15,10 @@ jobs:
         with:
           php-version: "8.4"
           coverage: none
-      # Dépôt scindé : le path repository ../php du monorepo n'existe pas ici,
-      # on le remplace par le dépôt VCS du cœur. Tant que les dépôts sont
-      # privés, créer le secret d'organisation QM_PACKAGES_TOKEN (PAT lecture
-      # seule sur les dépôts Quiet-Metrics) ; inutile une fois publics.
-      - run: composer config repositories.0 vcs https://github.com/Quiet-Metrics/php-metrics
-      - run: |
-          if [ -n "$QM_TOKEN" ]; then
-            composer config --global github-oauth.github.com "$QM_TOKEN"
-          fi
-        env:
-          QM_TOKEN: ${{ secrets.QM_PACKAGES_TOKEN }}
+      # Dépôt scindé : ../php n'existe pas ici, le cœur vient de Packagist.
+      # Depuis ses sources, car les tests partagent son serveur de capture, que
+      # l'archive de version ne contient pas.
+      - run: composer config --unset repositories
+      - run: composer config preferred-install.quiet-metrics/php-metrics source
       - run: composer update --no-interaction --no-progress
       - run: vendor/bin/phpunit
