@@ -3,6 +3,13 @@
 All notable changes to `quiet-metrics/symfony-metrics` are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [SemVer](https://semver.org).
 
+## [Unreleased]
+
+### Added
+- **Symfony 8 support** (`^6.4 || ^7.4 || ^8.0`), tested on 8.2. Symfony 8 itself requires PHP 8.4; the bundle still runs on PHP 8.3 with Symfony 6.4 or 7.4.
+
+No change in the code: nothing changes in what is sent or counted.
+
 ## [0.8.1] - 2026-12-29
 
 ### Added

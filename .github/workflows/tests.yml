@@ -7,7 +7,11 @@ permissions:
 jobs:
   phpunit:
     runs-on: ubuntu-latest
-    name: "PHP 8.4"
+    name: "PHP 8.4, Symfony ${{ matrix.symfony }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        symfony: ["~6.4.0", "~7.4.0", "^8.0"]
     steps:
       # Empreinte complète, jamais une étiquette : une étiquette se déplace.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -20,5 +24,7 @@ jobs:
       # l'archive de version ne contient pas.
       - run: composer config --unset repositories
       - run: composer config preferred-install.quiet-metrics/php-metrics source
+      - run: composer require --no-update "symfony/config:${{ matrix.symfony }}" "symfony/dependency-injection:${{ matrix.symfony }}" "symfony/http-kernel:${{ matrix.symfony }}" "symfony/http-foundation:${{ matrix.symfony }}"
+      - run: composer require --dev --no-update "symfony/framework-bundle:${{ matrix.symfony }}"
       - run: composer update --no-interaction --no-progress
       - run: vendor/bin/phpunit
