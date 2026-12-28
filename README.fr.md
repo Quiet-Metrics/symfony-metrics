@@ -156,6 +156,10 @@ Les pages vues automatiques sont les documents HTML/XHTML affichés en réponse 
 
 À partir de la version **0.4.0**, `track_404: true` active en plus un événement `404` avec le chemin de la page. Cette option est désactivée par défaut : chaque événement supplémentaire consomme le quota. Activez-la côté serveur ou via `data-404` dans le script sur une même page, pour éviter un double événement. Le suivi ne voit pas les pages servies par un cache qui contourne PHP.
 
+## Sécurité
+
+Une faille à signaler ? En privé, comme l'explique [SECURITY.md](SECURITY.md).
+
 ## Licence
 
 MIT. Un produit [QuietSystems](https://quietsystems.dev) pour [Quiet Metrics](https://quietmetrics.dev).

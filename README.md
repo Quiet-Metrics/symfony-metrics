@@ -168,6 +168,10 @@ Automatic pageviews are HTML/XHTML documents rendered in response to a `GET`, in
 
 From version **0.4.0**, `track_404: true` also emits a `404` event with the page path. This option is off by default: each additional event consumes quota. Enable it server-side or through the script’s `data-404` on a given page to avoid duplicate events. Server tracking cannot see pages served by a cache that bypasses PHP.
 
+## Security
+
+Found a flaw? Report it privately: see [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT. A [QuietSystems](https://quietsystems.dev) product for [Quiet Metrics](https://quietmetrics.dev).
